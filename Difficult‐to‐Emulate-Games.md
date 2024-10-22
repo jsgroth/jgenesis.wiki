@@ -29,6 +29,8 @@ Uses the TMS9918 Graphics II mode
 
 Plays PCM samples through the PSG's tone channels by rapidly adjusting their volumes
 
+***
+
 ## Genesis
 
 ### Aleste
@@ -278,3 +280,183 @@ Depends on the 68000 being able to read the VINT flag in the VDP status register
 ### Ex-Mutants
 
 Audio driver depends on undocumented Z80 behavior regarding how the BIT instruction sets the S and P/V flags
+
+***
+
+## Sega CD
+
+### Batman Returns
+### Robo Aleste
+### Snatcher
+
+Depends on acknowledging INT5 when handled by the sub CPU even if the interrupt handler doesn't acknowledge the interrupt in the CDC's STAT3/DTACK registers
+
+***
+
+### Snatcher
+
+Does VDP DMAs that read all the way to the end of word RAM ($240000); some background graphics will be corrupted if not handled correctly
+
+Puts the sprite attribute table at the highest possible address in VRAM ($FE00 in H32 mode)
+
+***
+
+### Batman Returns
+
+Depends on the sub CPU's TAS instruction being able to write to memory, unlike the main CPU's TAS instruction
+
+Depends on correctly setting the 68000's zero flag after DIVU/DIVS instructions (should be set based only on the 16-bit quotient, not the full 32-bit value written to the register)
+
+Depends on correctly handling sub CPU INT1 masking
+
+Intro animation depends on semi-accurate graphics ASIC timing or it will run too fast
+
+***
+
+### Dragon's Lair
+### Space Ace
+
+Depends on correctly handling byte-size writes to the communication flags registers (writing to either flags register address should modify the writing CPU's 8-bit flags value)
+
+***
+
+### Dungeon Explorer
+
+Depends on not allowing the main CPU or the Z80 to write to PRG RAM unless the sub CPU is removed from the bus; otherwise it will freeze after the title screen
+
+***
+
+### Final Fight CD
+
+Sound effects depend on PCM current address registers returning the channel's start address if the channel is not playing
+
+***
+
+### Lunar: The Silver Star
+
+Depends on CDD status byte 1 reading 0x0F (not ready) while the drive is seeking
+
+***
+
+### Marko's Magic Football
+
+Map graphics depend on halting the sub CPU if it accesses word RAM while it's in 2M mode and owned by the main CPU
+
+***
+
+### Radical Rex
+
+Depends on the CDD continuing to read at least one more sector if it receives a command while the drive is playing
+
+***
+
+### Time Gal
+
+Extremely sensitive to there being a long enough delay between the game sending a CDD Read/Play command and the drive reading the first sector
+
+***
+
+### Silpheed
+
+Extremely sensitive to timing accuracy between the two 68000s due to sloppy code around word RAM handoffs; will randomly freeze during gameplay if not handled correctly
+
+***
+
+### JP V1.00 BIOS
+
+Depends on VRAM fill DMA timing to avoid triggering a data race between the two 68000s that causes a freeze
+
+***
+
+## 32X
+
+### After Burner Complete
+
+Depends on correct handling of 68000 divide by zero exceptions
+
+Depends on the SH7604 user break address registers being R/W; the slave SH-2 abuses them to store audio processing state
+
+***
+
+### BC Racers
+
+Requires semi-accurate emulation of SH-2 CPU cache and SH-2 memory access timing or it will run way too fast
+
+Does some truly strange things with the PWM chip when playing some sound effects, including using different sample rates for different sound effects
+
+***
+
+### Brutal Unleashed: Above the Claw
+
+Requires close synchronization of the two SH-2s whenever they access the 32X communication ports; otherwise background scrolling won't work and eventually the game will freeze
+
+What happens is that the slave SH-2 sometimes writes to one of the communication ports twice in quick succession, and if the master SH-2 doesn't see the first write then the game will break
+
+***
+
+### Metal Head
+
+Depends on the 32X VDP's FEN bit briefly reading 1 at the start of every line (during DRAM refresh); otherwise it will freeze after the splash screen
+
+If SH-2 CPU cache is emulated, depends on SH7604 DMA reads ignoring CPU cache
+
+***
+
+### Mortal Kombat II
+
+Depends on 32X VDP auto fill timing and the FEN bit reading 1 during auto fills, or else there will be a glitched frame every time user inputs change
+
+***
+
+### NBA Jam: Tournament Edition
+### NFL Quarterback Club
+
+Uses an EEPROM chip for save data instead of battery-backed SRAM
+
+***
+
+### NFL Quarterback Club
+
+Sets the Genesis VDP to H32 mode in menus (!) and expects the 320x224 32X VDP output to overlay the 256x224 Genesis VDP output, with 4 H320px pixels for every 5 H256px pixels
+
+***
+
+### SoulStar X
+
+Depends on the frame buffer being mirrored at $04040000-$0405FFFF in the SH-2 memory map
+
+***
+
+### Virtua Fighter
+
+Depends on frame buffer swaps taking effect immediately while the 32X VDP is in blank mode, even during active display
+
+Depends on what seem to be undocumented SH7604 DIVU register mirrors; it expects $FFFFFF18 to mirror $FFFFFF10 (DVDNTH), and $FFFFFF1C to mirror $FFFFFF14 (DVDNT / DVDNTL)
+
+***
+
+### Virtua Racing Deluxe
+
+Depends on the DREQ FIFO discarding any writes from the 68000 that occur after the DREQ length decrements to 0
+
+***
+
+### WWF Raw
+
+Requires emulation of SH-2 CPU cache (or a hack to fake it) or menu graphics will be missing
+
+What happens is that it writes to cartridge ROM addresses and expects to be able to read back the written values, which works on actual hardware because the cache is write-through and the reads will hit in cache
+
+***
+
+### X-Men: Mind Games
+
+Depends on the SH7604 division unit saturating quotients to signed 32-bit
+
+***
+
+### Zaxxon's Motherbase 2000
+
+Depends on emulating 68000 line 1010/1111 exceptions
+
+Pushes the stack pointer onto the stack using `mov.l r15, @-r15` instructions and depends on the original R15 value being written to memory, not the decremented R15 value
