@@ -273,7 +273,7 @@ Has an unusual ROM address mapping where it expects the third MB of its 3MB ROM 
 ### Tyrants: Fight Through Time / Mega Lo Mania
 ### Ex-Mutants
 
-Depends on the 68000 being able to read the VINT flag in the VDP status register as 1 slightly before the 68000 handles the interupt
+Depends on the 68000 being able to read the VINT flag in the VDP status register as 1 slightly before the 68000 handles the interrupt
 
 ***
 
@@ -333,8 +333,9 @@ Sound effects depend on PCM current address registers returning the channel's st
 ***
 
 ### Lunar: The Silver Star
+### Lunar: Eternal Blue
 
-Depends on CDD status byte 1 reading 0x0F (not ready) while the drive is seeking
+Depends on CDD status byte 1 reading 0x0F (not ready) while the drive is seeking, track skipping, or stopped
 
 ***
 
@@ -362,9 +363,33 @@ Extremely sensitive to timing accuracy between the two 68000s due to sloppy code
 
 ***
 
+### Shining Force CD
+
+Requires RAM cartridge emulation to be able to completely finish the game; the 8KB backup RAM isn't large enough to fit save files for both stories
+
+***
+
+### Ecco: The Tides of Time
+
+FMV cutscenes depend on resetting CDC DMA state on all writes to the CDC device destination register
+
+***
+
+### Shadow of the Beast II
+
+Depends on correctly handling word RAM bank interleaving in 1M mode
+
+***
+
 ### JP V1.00 BIOS
 
 Depends on VRAM fill DMA timing to avoid triggering a data race between the two 68000s that causes a freeze
+
+***
+
+### JP V2.00 BIOS
+
+Depends on PRG RAM write protection not applying to writes from the main CPU
 
 ***
 
