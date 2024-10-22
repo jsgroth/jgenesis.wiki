@@ -283,6 +283,12 @@ Audio driver depends on undocumented Z80 behavior regarding how the BIT instruct
 
 ***
 
+### Virtua Racing
+
+Requires emulating the SVP coprocessor (Sega Virtua Processor)
+
+***
+
 ## Sega CD
 
 ### Batman Returns
