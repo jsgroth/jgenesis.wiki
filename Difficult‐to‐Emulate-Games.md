@@ -43,7 +43,7 @@ Uses VRAM-to-VRAM copy DMA
 ### Contra: Hard Corps
 ### Thunder Force IV
 
-Depends on correct emulation of VRAM fill DMA
+Depends on correct emulation of VRAM fill DMA quirks
 
 ***
 
