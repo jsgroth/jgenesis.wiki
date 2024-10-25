@@ -99,6 +99,12 @@ Title screen graphics depend on VDP FIFO timing
 
 ***
 
+### Sonic the Hedgehog
+
+Depends on the 256/320 sprite pixel per scanline limit to hide the bottom half of Sonic on the title screen
+
+***
+
 ### Sonic the Hedgehog 2
 ### Combat Cars
 
