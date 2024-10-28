@@ -247,7 +247,7 @@ Has bizarre code for reading controller inputs; will not read button presses cor
 
 ### Arkagis Revolution
 
-Depends on the Z80 BUSACK bit in $A11100 changing almost immediately in response to writes to the Z80 BUSREQ bit in $A11100
+Depends on the Z80 BUSACK bit in $A11100 changing almost immediately in response to writes to the Z80 BUSREQ bit ($A11100) or the Z80 RESET bit ($A11200)
 
 ***
 
@@ -454,7 +454,7 @@ Uses an EEPROM chip for save data instead of battery-backed SRAM
 
 ### NFL Quarterback Club
 
-Sets the Genesis VDP to H32 mode in menus (!) and expects the 320x224 32X VDP output to overlay the 256x224 Genesis VDP output, with 4 H320px pixels for every 5 H256px pixels
+Sets the Genesis VDP to H32 mode in menus and expects the 320x224 32X VDP output to overlay the 256x224 Genesis VDP output, with 5 H320px pixels for every 4 H256px pixels
 
 ***
 
