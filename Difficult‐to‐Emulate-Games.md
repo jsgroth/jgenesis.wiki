@@ -231,6 +231,12 @@ Music depends on initializing all YM2612 L/R panning flags to 1
 
 ***
 
+### Alien Soldier
+
+Some music depends on skipping attack phase if an operator is keyed on while attenuation is already at 0 (e.g. "3-Prayer" in sound test)
+
+***
+
 ### Earthworm Jim
 
 Music tempo is heavily affected by whether games can read the YM2612 busy flag from $4000-$4003 or only $4000
