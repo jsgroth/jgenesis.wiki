@@ -295,6 +295,12 @@ Audio driver depends on undocumented Z80 behavior regarding how the BIT instruct
 
 ***
 
+### Dynamite Headdy
+
+Depends on the VDP control port write flag (first/second) getting reset if a game writes to the VDP data port while it is in read mode; otherwise the intro graphics may be randomly corrupted
+
+***
+
 ### Virtua Racing
 
 Requires emulating the SVP coprocessor (Sega Virtua Processor)
