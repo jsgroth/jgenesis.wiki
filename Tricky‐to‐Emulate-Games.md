@@ -144,7 +144,7 @@ Reflection effect in Stage 2 depends on the sprite attribute table cache
 
 Graphical effects during the Two-Face fight depend on writes to VDP nametable address registers taking effect immediately (these registers are not latched)
 
-Some music is prone to have buzzing/popping noises if audio resampling is inaccurate
+Some music is prone to have buzzing/popping noises if audio resampling is inaccurate, e.g. song number 1 in music test
 
 ***
 
