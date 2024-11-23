@@ -164,6 +164,8 @@ Depends on correctly handling 68000 interrupt priority and acknowledging when bo
 
 Depends on the 68000 TAS instruction never writing to memory because it can't lock the bus
 
+Trivia: This game does not work on the Model 3 Genesis actual hardware because that model _does_ allow TAS to lock the bus and write to memory, which breaks this game
+
 ***
 
 ### Bass Masters Classic: Pro Edition
