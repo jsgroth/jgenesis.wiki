@@ -1,5 +1,7 @@
 This is a list of games that I observed as being tricky to emulate for one reason or another, which I hope will be helpful to anyone else who wants to write an emulator for one of these consoles.
 
+Most of these are due to games depending on features or hardware quirks that few other games depend on. Some of these are due to requiring a higher level of timing accuracy than many other games.
+
 This list is by no means comprehensive; it's simply a list of games that gave me trouble or that I noticed giving someone else trouble.
 
 See also this link for some more details on some of the Genesis games: https://gendev.spritesmind.net/forum/viewtopic.php?f=2&t=1308
