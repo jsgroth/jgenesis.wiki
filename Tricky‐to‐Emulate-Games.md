@@ -519,3 +519,5 @@ Pushes the stack pointer onto the stack using `mov.l r15, @-r15` instructions an
 ### Primal Rage
 
 Sound effects depend on the PWM timer interval bits in $A15130 being read-only for the 68000; otherwise it will incorrectly change the timer interrupt interval from 1 to 16 which breaks nearly all sound effects
+
+Uses different PWM sample rates for different sound effects
