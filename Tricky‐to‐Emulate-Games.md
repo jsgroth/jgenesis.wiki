@@ -311,6 +311,12 @@ Depends on the 68000 not being allowed to write to Z80 audio RAM unless the Z80 
 
 ***
 
+### Blaster Master 2
+
+Leaves the Z80 in interrupt mode 0 instead of switching it to interrupt mode 1; should still execute `rst $38` when handling interrupts because the Z80 will always read opcode 0xFF from the bus during mode 0 interrupt handling
+
+***
+
 ### Virtua Racing
 
 Requires emulating the SVP coprocessor (Sega Virtua Processor)
