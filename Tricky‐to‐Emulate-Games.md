@@ -305,6 +305,12 @@ Depends on the VDP control port write flag (first/second) getting reset if a gam
 
 ***
 
+### Joe & Mac
+
+Depends on the 68000 not being allowed to write to Z80 audio RAM unless the Z80 is removed from the bus and not reset; otherwise it will freeze during the title screen animation
+
+***
+
 ### Virtua Racing
 
 Requires emulating the SVP coprocessor (Sega Virtua Processor)
