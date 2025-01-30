@@ -385,6 +385,12 @@ Map graphics depend on halting the sub CPU if it accesses word RAM while it's in
 
 ***
 
+### Popful Mail
+
+Beware that this game will trigger an address error and show a debug error screen if backup RAM is not formatted
+
+***
+
 ### Radical Rex
 
 Depends on the CDD continuing to read at least one more sector if it receives a command while the drive is playing
