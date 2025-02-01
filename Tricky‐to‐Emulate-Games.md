@@ -317,6 +317,12 @@ Leaves the Z80 in interrupt mode 0 instead of switching it to interrupt mode 1; 
 
 ***
 
+### Ys III
+
+One of the few games that uses single-screen interlaced mode (enable the in-game "Int Mode" setting)
+
+***
+
 ### Virtua Racing
 
 Requires emulating the SVP coprocessor (Sega Virtua Processor)
