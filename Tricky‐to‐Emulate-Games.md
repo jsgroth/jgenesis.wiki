@@ -318,8 +318,13 @@ Leaves the Z80 in interrupt mode 0 instead of switching it to interrupt mode 1; 
 ***
 
 ### Ys III
+### Valis III
 
-One of the few games that uses single-screen interlaced mode (enable the in-game "Int Mode" setting)
+Two of the few games that use single-screen interlaced mode, optionally in both cases
+
+Ys III: Enable the in-game "Int Mode" setting
+
+Valis III: Pause the game and press Up+A
 
 ***
 
