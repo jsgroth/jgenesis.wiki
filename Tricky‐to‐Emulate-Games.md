@@ -317,6 +317,12 @@ Leaves the Z80 in interrupt mode 0 instead of switching it to interrupt mode 1; 
 
 ***
 
+### Valis
+
+Some music depends on writes to YM2612 F-num high / block registers (\$A4-\$A6 and \$AC-\$AE) not modifying operator frequency until the corresponding F-num low register is written (\$A0-\$A2 and \$A8-\$AA)
+
+***
+
 ### Ys III
 ### Valis III
 
