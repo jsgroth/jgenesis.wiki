@@ -14,6 +14,12 @@ Status bar rendering depends on an SMS1 VDP hardware bug related to certain bits
 
 ***
 
+### Desert Strike
+
+Depends on the RETI instruction copying IFF2 to IFF1, same as the RETN instruction
+
+***
+
 ### Codemasters games
 
 Uses the VDP's infrequently-used 224-line mode
@@ -471,6 +477,8 @@ Depends on the SH7604 user break address registers being R/W; the slave SH-2 abu
 Requires semi-accurate emulation of SH-2 CPU cache and SH-2 memory access timing or it will run way too fast
 
 Does some truly strange things with the PWM chip when playing some sound effects, including using different sample rates for different sound effects
+
+Uses a PWM timer interval other than 1 with PWM DMA (DREQ1)
 
 ***
 
