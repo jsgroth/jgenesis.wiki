@@ -420,6 +420,12 @@ Depends on the CDD continuing to read at least one more sector if it receives a 
 
 ***
 
+### Thunder Storm FX (Japan)
+
+Depends on short seeks not finishing too quickly or it will fail to boot
+
+***
+
 ### Time Gal
 
 Extremely sensitive to there being a long enough delay between the game sending a CDD Read/Play command and the drive reading the first sector
