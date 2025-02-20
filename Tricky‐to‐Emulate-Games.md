@@ -39,6 +39,24 @@ Plays PCM samples through the PSG's tone channels by rapidly adjusting their vol
 
 ***
 
+### Madou Monogatari I
+
+Depends on roughly accurate emulation of sprite processing timings and VDP register latching or else some cutscenes will have a glitchy line of sprites near the bottom of the screen
+
+***
+
+### Spider-Man: Return of the Sinister Six
+
+Depends on line interrupts being able to trigger after rendering the last line of active display (end of line 191 / start of line 192, counting from line 0 being the first line of active display)
+
+***
+
+### Pop Breaker (Japan)
+
+Depends on the region bit in Game Gear I/O port \$00 reading 0 (Domestic/Japan); otherwise the Start button won't work on the title screen, making it impossible to start the game
+
+***
+
 ## Genesis
 
 ### Aleste
