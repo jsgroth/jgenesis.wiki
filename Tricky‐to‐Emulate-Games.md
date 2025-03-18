@@ -57,6 +57,12 @@ Depends on the region bit in Game Gear I/O port \$00 reading 0 (Domestic/Japan);
 
 ***
 
+### Primal Rage (Game Gear)
+
+Depends on I/O port \$01 being read/write
+
+***
+
 ## Genesis
 
 ### Aleste
@@ -108,20 +114,30 @@ This is difficult to emulate accurately, so some emulators (including mine in a 
 ***
 
 ### The Chaos Engine / Soldiers of Fortune
-
-Screen tearing if VDP FIFO timing is not emulated
-
-***
-
 ### Sol-Deace
-
-Spinning planet animation in the intro depends on VDP FIFO timing
-
-***
-
 ### Double Clutch
 
-Title screen graphics depend on VDP FIFO timing
+Glitched graphics if VDP FIFO timing is not emulated
+
+***
+
+### Clue
+
+Depends on VDP FIFO timing or main menu graphics are likely to be corrupted
+
+Depends on VDP data port writes with an invalid target going through the FIFO and taking 2 access slots to pop, same as VRAM writes
+
+***
+
+### Super Airwolf
+
+Depends on emulating memory refresh delay or there will be a glitched line in the intro animation
+
+***
+
+### Gaiares
+
+Flickering text on the title screen if VDP DMA copies data all at once
 
 ***
 
@@ -134,7 +150,7 @@ Depends on the 256/320 sprite pixel per scanline limit to hide the bottom half o
 ### Sonic the Hedgehog 2
 ### Combat Cars
 
-Uses double-screen interlaced mode (320x448i)
+Uses double-screen interlaced mode (320x448i) in 2-player modes
 
 ***
 
@@ -168,7 +184,7 @@ Reflection effect in Stage 2 depends on the sprite attribute table cache
 
 Graphical effects during the Two-Face fight depend on writes to VDP nametable address registers taking effect immediately (these registers are not latched)
 
-Some music is prone to have buzzing/popping noises if audio resampling is inaccurate, e.g. song number 1 in music test
+Some music is prone to have buzzing/popping noises if audio resampling is inaccurate, e.g. song number 1 in music test (Harley Quinn boss theme)
 
 ***
 
@@ -199,34 +215,23 @@ Depends on ignoring writes to higher-numbered VDP registers while the VDP is in 
 
 ***
 
-### Clue
-
-Depends on emulating VDP FIFO timing and memory refresh delay or main menu graphics will be corrupted
-
-***
-
-### Super Airwolf
-
-Depends on emulating memory refresh delay or there will be a glitched line in the intro animation
-
-***
-
 ### Wonder Boy in Monster World
 ### Mega Man: The Wily Wars
 ### Rings of Power
 ### Many sports games
 
-Uses an EEPROM flash memory chip for save data instead of battery-backed SRAM
+Uses an EEPROM chip for save data instead of battery-backed SRAM
 
 ***
 
 ### OutRunners
 
-Requires fairly accurate VDP DMA timing or graphics will be corrupted
+Requires fairly accurate VDP DMA timing or graphics will be corrupted (dots all over the screen)
 
 ***
 
 ### Phantasy Star IV
+### Sonic 3 & Knuckles
 
 Depends on emulating the mapper register at $A130F1 (controls whether ROM or SRAM is mapped to the SRAM address range)
 
@@ -274,8 +279,9 @@ This is technically a difference in behavior between early Model 1 consoles (bus
 ***
 
 ### Trouble Shooter
+### Micro Machines
 
-Has bizarre code for reading controller inputs; will not read button presses correctly if not handled properly
+Sets the controller port TH line to input as part of their input reading routines; will not read button presses correctly if not handled properly
 
 ***
 
@@ -294,6 +300,22 @@ Depends on unused bits in the Z80 BUSACK register ($A11100) not all reading 0; i
 ### Sesame Street: Counting Cafe
 
 Depends on the 68000 getting to execute one more instruction before handling VINT if it re-enables VINTs while a VINT is pending
+
+***
+
+### Fatal Rewind / The Killing Game Show
+
+Depends on the 68000 getting to execute one more instruction before handling VINT or HINT if it re-enables either while the interrupt is pending
+
+Depends on the VDP acknowledging VINT instead of HINT if it starts raising VINT between the 68000 beginning to handle HINT and the 68000 acknowledging the interrupt
+
+During boot it enables HINTs then VINTs with two consecutive MOVE.W instructions, and it depends on the 68000 handling two consecutive HINTs instead of VINT or it will crash
+
+***
+
+### Pac-Man 2: The New Adventures
+
+Audio driver depends on the 68000 getting a 1 CPU cycle delay every time it accesses the Z80 side of the bus
 
 ***
 
@@ -355,6 +377,18 @@ Two of the few games that use single-screen interlaced mode, optionally in both 
 Ys III: Enable the in-game "Int Mode" setting
 
 Valis III: Pause the game and press Up+A
+
+***
+
+### Bugs Bunny in Double Trouble
+
+Sets the VDP to H32 mode during active display but sometimes switches to H40 mode right after VBlank begins; can cause glitchy frames if the emulator assumes the entire frame has the same horizontal resolution and it reads the resolution shortly after the start of VBlank
+
+***
+
+### Cheese Cat-Astrophe Starring Speedy Gonzales
+
+Depends on the VDP forcing window nametable address A11 to 0 in H40 mode
 
 ***
 
@@ -538,6 +572,8 @@ Uses an EEPROM chip for save data instead of battery-backed SRAM
 ### NFL Quarterback Club
 
 Sets the Genesis VDP to H32 mode in menus and expects the 320x224 32X VDP output to overlay the 256x224 Genesis VDP output, with 5 H320px pixels for every 4 H256px pixels
+
+When the Genesis VDP is in H32 mode, expects the H40 32X frame to be very slightly offset horizontally from the H32 Genesis frame; I _think_ by 2.6 H32 pixels / 3.25 H40 pixels to the right
 
 ***
 
