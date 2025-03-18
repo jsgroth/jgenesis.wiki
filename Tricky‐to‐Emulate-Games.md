@@ -63,6 +63,12 @@ Depends on I/O port \$01 being read/write
 
 ***
 
+### Micro Machines (Game Gear)
+
+Uses 224-line mode
+
+***
+
 ## Genesis
 
 ### Aleste
