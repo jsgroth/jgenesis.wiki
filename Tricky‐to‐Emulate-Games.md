@@ -258,7 +258,6 @@ Some graphics depend on the VDP ignoring sprite Y bit 9 outside of double-screen
 ### Streets of Rage
 ### Streets of Rage 2
 ### After Burner II
-### Earthworm Jim 2
 
 Some music sounds wrong if YM2612 DAC crossover distortion is not emulated (aka the "ladder effect")
 
@@ -276,11 +275,17 @@ Some music depends on skipping attack phase if an operator is keyed on while att
 
 ***
 
+### Fantastic Dizzy
+
+Depends on the Z80 RESET line also resetting the YM2612 or else music will not mute correctly when you pause the game
+
+***
+
 ### Earthworm Jim
 
 Music tempo is heavily affected by whether games can read the YM2612 busy flag from $4000-$4003 or only $4000
 
-This is technically a difference in behavior between early Model 1 consoles (busy only at $4000) and later consoles (busy at $4000-$4003)
+This is technically a difference in behavior between consoles with an actual YM2612 chip (busy only at $4000) and later consoles with a YM3438 (busy at $4000-$4003)
 
 ***
 
