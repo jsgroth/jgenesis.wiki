@@ -289,6 +289,16 @@ This is technically a difference in behavior between consoles with an actual YM2
 
 ***
 
+### Asterix and the Great Rescue
+### Asterix and the Power of the Gods
+### Beavis & Butthead
+### Ghostbusters
+### Olympic Gold
+
+Some audio depends on emulating the YM2612's SSG-EG mode
+
+***
+
 ### Trouble Shooter
 ### Micro Machines
 
