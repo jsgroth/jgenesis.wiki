@@ -598,6 +598,12 @@ When the Genesis VDP is in H32 mode, expects the H40 32X frame to be very slight
 
 ***
 
+### Shadow Squadron / Stellar Assault
+
+Possible graphical glitches during intro and takeoff sequence if VDP auto fill timing is too slow
+
+***
+
 ### SoulStar X
 
 Depends on the frame buffer being mirrored at $04040000-$0405FFFF in the SH-2 memory map
