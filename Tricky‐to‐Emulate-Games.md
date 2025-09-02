@@ -113,9 +113,7 @@ Depends on correct HINT counter implementation or there will be a glitchy line n
 
 ### Mickey Mania
 
-3D chase stages depend on the VDP fetching fewer sprite tiles for the next line if forced blanking is enabled during part of HBlank
-
-This is difficult to emulate accurately, so some emulators (including mine in a previous version) fake this by checking for a certain number of X=0 sprites at the start of the sprite attribute table after filtering to which sprites are on the current line. This doesn't work for certain demos (e.g. Titan Overdrive's 512-color screen) but it fixes Mickey Mania
+3D chase stages depend on the VDP fetching fewer sprite tiles for the next line if display is disabled during part of HBlank
 
 ***
 
