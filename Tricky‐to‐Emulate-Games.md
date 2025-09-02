@@ -625,10 +625,15 @@ Depends on the DREQ FIFO discarding any writes from the 68000 that occur after t
 ***
 
 ### WWF Raw
+### Pitfall: The Mayan Adventure
 
-Requires emulation of SH-2 CPU cache (or a hack to fake it) or menu graphics will be missing
+Requires emulation of SH-2 CPU cache (or a hack to fake it) or some graphics will be missing
 
-What happens is that it writes to cartridge ROM addresses and expects to be able to read back the written values, which works on actual hardware because the cache is write-through and the reads will hit in cache
+Both games write to read-only addresses and expect to be able to read back the written values, which works on actual hardware because the cache is write-through.
+
+WWF Raw writes to cartridge ROM addresses. If it can't read back the written values, it won't populate 32X palette RAM correctly and some menu graphics will be missing.
+
+Pitfall writes to out-of-bounds addresses in the boot ROM area (around \$00090000). If it can't read back the written values, objects (e.g. enemy "sprites") that are partially offscreen will not display at all; only fully onscreen objects will display.
 
 ***
 
