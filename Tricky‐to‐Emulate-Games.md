@@ -176,6 +176,10 @@ Requires correct emulation of the HINT pending flag when HINTs are disabled
 
 Intro text scroll is sensitive to HINT timing
 
+Intro text scroll depends on MOVEM.L instructions with indirect pre-decrement addressing writing in reverse-word order (low word before high word)
+
+Title screen graphics depend on VDP register writes altering the lowest two code bits for data port accesses
+
 ***
 
 ### Castlevania: Bloodlines
