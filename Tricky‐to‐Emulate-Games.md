@@ -415,6 +415,12 @@ Depends on the VDP forcing window nametable address A11 to 0 in H40 mode
 
 ***
 
+### Time Killers
+
+Depends on bit 0 of 16-bit \$A11100 reads (Z80 BUSACK) being open bus
+
+***
+
 ### Blood Shot
 
 Depends on the DIVU and DIVS instructions setting the Z and N flags correctly on division overflow (should always be Z=0 and N=1)
