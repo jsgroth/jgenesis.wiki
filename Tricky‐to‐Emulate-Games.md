@@ -415,6 +415,12 @@ Depends on the VDP forcing window nametable address A11 to 0 in H40 mode
 
 ***
 
+### Blood Shot
+
+Depends on the DIVU and DIVS instructions setting the Z and N flags correctly on division overflow (should always be Z=0 and N=1)
+
+***
+
 ### Virtua Racing
 
 Requires emulating the SVP coprocessor (Sega Virtua Processor)
