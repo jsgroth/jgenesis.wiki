@@ -301,6 +301,7 @@ Some audio depends on emulating the YM2612's SSG-EG mode
 
 ***
 
+### Decap Attack
 ### Trouble Shooter
 ### Micro Machines
 
