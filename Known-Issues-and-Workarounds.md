@@ -1,8 +1,8 @@
 This page lists known issues with running on certain platforms or hardware configurations.
 
-# Linux Wayland
+# Linux Wayland w/ Nvidia GPU
 
-## Crashes When Closing a Game Window with an Nvidia GPU
+## Crashes When Closing a Game Window
 
 This is caused by a bug in Nvidia's Linux graphics drivers, specific to Wayland and Vulkan. It is possibly fixed on newer GPUs or newer driver versions.
 
