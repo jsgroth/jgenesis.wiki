@@ -73,7 +73,6 @@ The `--hardware` arg supports the following values:
 * `Sg1000`
 * `Nes`
 * `Snes`
-* `GameBoy`
-* `GameBoyColor`
+* `GameBoy` (includes Game Boy Color)
 * `GameBoyAdvance`
 * `PcEngine`
